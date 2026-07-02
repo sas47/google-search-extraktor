@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Nikita Zhyhan">
+        <meta name="description" content="Rychlé a strukturované vyhledávání informací z Google. Získejte přehledné výsledky, které si můžete okamžitě stáhnout ve formátu JSON pro další zpracování.">
+        <meta name="keywords" content="vyhledávání, web scraper, extrakce dat z google, JSON">
+        <title>Google exporter výsledků</title>
+        <link rel="stylesheet" href="static/style.css">
+        <link rel="shortcut icon" href="static/icon.png">
+    </head>
+    <body>
+
+        <h1>Google exporter výsledků</h1>
+
+        <div class="searchContainer">
+            <input type="text" id="keyword" placeholder="Zadejte klíčové slovní spojení...">
+            <button id="search-btn" onclick="search()">Hledat</button>
+            <button id="download-btn" onclick="downloadJSON()" disabled>Stáhnout JSON</button>
+        </div>
+
+        <img src="static/loading.gif" alt="Hledám... (může to trvat)" width="32" height="32" id="loading">
+        <div id="results"></div>
+
+        <script>
+            let currentResults = []; 
+
+            // Funkce pro vyhledávání
+            async function search() {
+                const query = document.getElementById('keyword').value;
+                const downloadBtn = document.getElementById('download-btn');
+
+                if (!query) {
+                    alert("Zadejte prosím nějaké klíčové slovo.");
+                    return;
+                }
+            
+                downloadBtn.disabled = true;
+            
+                const resDiv = document.getElementById('results');
+                const loader = document.getElementById('loading');
+
+                resDiv.innerHTML = '';
+                loader.style.display = 'block';
+            
+                try {
+                    const res = await fetch(`/api/search?q=${encodeURIComponent(query)}&t=${Date.now()}`);
+                    const data = await res.json();
+
+                    loader.style.display = 'none';
+                
+                    if (data.error) {
+                        resDiv.innerHTML = `<p style="color:red">Chyba: ${data.error}</p>`;
+                        return;
+                    }
+                
+                    currentResults = data;
+                    downloadBtn.disabled = false; 
+                
+                    data.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'resultItem';
+                        div.innerHTML = `
+                        <a href="${item.url}"  target="_blank"> 
+                            <div class="resultHeader">
+                                <img src="${item.favicon}" alt="icon" class="favicon">
+                                <div>
+                                    <span class="resultWebsiteTitle">${item.websiteTitle}</span>
+                                    <span class="resultLink">${item.displayedUrl}</span>
+                                </div>
+                            </div>
+                            <h3 class="resultTitle">${item.title}</h3>    
+                        </a>
+                        <p class="resultSnippet">${item.snippet}</p>
+                        `;
+                        resDiv.appendChild(div);
+                    });
+                } catch (err) {
+                    loader.style.display = 'none';
+                    resDiv.innerHTML = `<p>Došlo k chybě při načítání.</p>`;
+                }
+            }
+
+            // Funkce pro stažení výsledků ve formátu JSON
+            function downloadJSON() {
+                if (currentResults.length === 0) {
+                    alert("Nejsou k dispozici žádná data ke stažení.");
+                    return;
+                }
+            
+                const jsonString = JSON.stringify(currentResults, null, 2);
+
+                const blob = new Blob([jsonString], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${document.getElementById('keyword').value}_vysledky.json`;
+                document.body.appendChild(a);
+                a.click();
+
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,147 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: #202124;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.searchContainer {
+    max-width: 40rem;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+    border-radius: 1rem;
+    padding: 0.5rem;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 0.5rem;
+}
+
+a{
+    text-decoration: none;
+}
+
+button {
+    background: #186ad5;
+    color: #fff;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #1457ae;
+}
+
+button:disabled {
+    background-color: #969696;
+    box-shadow: none;
+    opacity: 0.6;
+    cursor: default;
+}
+
+#results {
+    max-width: 40rem;
+    margin: 2rem auto;
+}
+
+.resultItem {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid #aaaaaa;
+}
+
+.resultTitle {
+    margin: 0;
+    color: #1457ae;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+a:hover .resultTitle{
+    text-decoration: underline;
+}
+
+.resultSnippet {
+    color: #4d5156;
+    font-size: 0.875rem;
+    margin-top: 0.375rem;
+}
+
+#loading {
+    display: none;
+    margin: 4rem auto;
+    user-select: none;
+    pointer-events: none;
+    max-width: 100%;
+    text-align: center;
+}
+
+.resultHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.resultHeader > div {
+    display: flex;
+    flex-direction: column;
+}
+.favicon {
+    width: 1rem;
+    height: 1rem;
+}
+.resultLink {
+    font-size: 0.85rem;
+    color: #5f6368;
+    user-select: none;
+    pointer-events: none;
+    overflow: hidden;
+}
+.resultWebsiteTitle {
+    font-size: 0.875rem;
+    user-select: none;
+    pointer-events: none;
+    color: #1f1f1f;
+}
+.resultItem {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+@media(max-width: 48rem){
+    body{
+        padding: 0 2rem;
+    }
+}
+@media(max-width: 36rem){
+    .searchContainer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    input{
+        grid-column: span 2;
+    }
+}
+@media(max-width: 25rem){
+    body{
+        padding: 0 0.5rem;
+    }
+    .searchContainer {
+        display: flex;
+        flex-direction: column;
+    }
+}
